@@ -24,3 +24,14 @@ Students usually sell things through WhatsApp groups, where posts get buried wit
 
 **Experience**
 - Responsive layout for desktop and mobile
+  
+## 3. Technologies Used
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, React Router, Tailwind CSS, Axios |
+| Backend | Node.js, Express |
+| Database | MongoDB (Atlas) with Mongoose |
+| Authentication | JWT bearer tokens |
+| Image uploads | Multer |
+| AI development tool | Code0 (VS Code extension) |
