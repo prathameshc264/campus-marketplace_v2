@@ -40,23 +40,35 @@ Students usually sell things through WhatsApp groups, where posts get buried wit
 
 The React client communicates with the Express REST API. The API validates requests, checks authentication and listing ownership, and reads or writes marketplace data through Mongoose. MongoDB stores user accounts, listings, saved items, conversations, and messages.
 
-```
-React client  --Axios-->  Express REST API (Node.js)  -->  MongoDB Atlas
-```
+### Request flow
 
-```text
-client/                 React single-page application
-  src/pages/            Browse, listing, account, and messaging screens
-  src/components/       Shared layout, listing cards, and forms
-  src/context/          Authentication state
-  src/lib/              API client and validation helpers
+| Layer | Role |
+|---|---|
+| React client | Single-page application the user interacts with |
+| Axios | Sends requests to the API and attaches the login token |
+| Express REST API (Node.js) | Validates requests, checks authentication and ownership |
+| Mongoose | Reads and writes data through models |
+| MongoDB | Stores users, listings, saved items, conversations and messages |
 
-server/                 Express API
-  src/routes/           API route definitions
-  src/controllers/      Request handling and business logic
-  src/models/           Mongoose models
-  src/middleware/       Authentication and image-upload middleware
-  src/validators/       Request validation
-```
+### Client (`client/`)
+
+| Folder | Purpose |
+|---|---|
+| `src/pages/` | Browse, listing, account, and messaging screens |
+| `src/components/` | Shared layout, listing cards, and forms |
+| `src/context/` | Authentication state |
+| `src/lib/` | API client and validation helpers |
+
+### Server (`server/`)
+
+| Folder | Purpose |
+|---|---|
+| `src/routes/` | API route definitions |
+| `src/controllers/` | Request handling and business logic |
+| `src/models/` | Mongoose models |
+| `src/middleware/` | Authentication and image-upload middleware |
+| `src/validators/` | Request validation |
+
+### Image storage
 
 Uploaded images are stored in `server/uploads` on the local filesystem. This is suitable for local development and a single-server demo; use durable object storage before production because local files may be lost during redeploys.
