@@ -236,5 +236,15 @@ After the initial setup, I worked feature by feature: describing requirements, r
 </details>
 
 ### Git Tree And graph
+-The Git tree helped me navigate the project by showing how its files are organized. I could distinguish the React client from the Express server and find the relevant pages, API routes, models, and tests when working on a feature.
+<details open><summary>Screenshot</summary>
 
+![Git Tree](docs/code0/git_tree.png)
+</details>
+
+-The Git graph helped me follow the project’s commit history and see how changes fit together over time. It made it easier to track feature work, review commits, and confirm that the completed changes were pushed to the main branch on GitHub. Together, the tree and graph made the codebase and its development history easier to understand.
+<details open><summary>Screenshot</summary>
+
+![Graph](docs/code0/graph.png)
+</details>
 
