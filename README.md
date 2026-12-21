@@ -198,7 +198,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 - **What I verified independently:** <e.g. checked the plan against the assessment requirements and cut anything outside the 72-hour scope>
 - **Outcome:** A clear plan that I followed for the build.
 
-<details><summary>Screenshot</summary>
+<details open><summary>Screenshot</summary>
 
 ![Planning prompt and answer](docs/code0/prompt_1.png)
 </details>
@@ -209,7 +209,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 - **What I verified independently:** <e.g. ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client>
 - **Outcome:** Atlas holds 5 users and 40 listings, with text and filter indexes in place.
 
-<details><summary>Screenshot</summary>
+<details open><summary>Screenshot</summary>
 
 ![Database prompt and plan](docs/code0/prompt3.png)
 </details>
@@ -220,18 +220,16 @@ After the initial setup, I worked feature by feature: describing requirements, r
 - **What I verified independently:** <e.g. watched the Network tab to confirm one request per pause in typing, tested filters and page 2, checked phone width, edited a label myself>
 - **Outcome:** A working, shareable browse page connected to the real API.
 
-<details><summary>Screenshot</summary>
+<details open><summary>Screenshot</summary>
 
 ![Browse page prompt](docs/code0/prompt4.png)
 </details>
 
-### Task 4: <e.g. Client flows, item details, saved items, My Listings, create and edit>
-- **Prompt:** <short summary>
-- **How Code0 helped:** Planned and built item details, saving, My Listings, and the create and edit form, with seller-only controls shown only to the owner. The server still enforces ownership.
-- **What I verified independently:** <e.g. two accounts: confirmed the second user sees no edit buttons and gets 403 from the API>
-- **Outcome:** <result>
+### Task Section in Code0
 
-<details><summary>Screenshot</summary>
+- The Tasks section in Code0 helped me organize the project into manageable steps instead of treating it as one large coding request.I could track which tasks were pending, in progress, or complete, and see the test or build evidence for completed work. This made it easier to follow the development sequence, review progress, and verify that each part worked before moving on.
+
+<details open><summary>Screenshot</summary>
 
 ![Client flows plan](docs/code0/task.png)
 </details>
