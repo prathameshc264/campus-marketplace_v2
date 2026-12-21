@@ -150,3 +150,94 @@ Check that `MONGO_URI` points to a development database before seeding. Demo log
 npm --prefix server test
 npm --prefix client run build
 ```
+## 7. Screenshots and Demo
+
+| Home | Home (features) |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Home page, second section](docs/screenshots/home2.png) |
+
+| Login / Sign up | Browse products |
+|---|---|
+| ![Login and sign up](docs/screenshots/LoginSignUp.png) | ![Products with filters](docs/screenshots/Products.png) |
+
+| Create listing | Product details |
+|---|---|
+| ![Create listing](docs/screenshots/Listing.png) | ![Product details](docs/screenshots/Product_view.png) |
+
+| Messaging |
+|---|
+| ![Buyer-seller conversation](docs/screenshots/Message.png) |
+
+## 8. AI Development Experience (Code0)
+
+I used **Code0** as an AI coding assistant throughout the development of **Campus Marketplace**, covering initial planning, implementation, testing, troubleshooting, and documentation.
+
+### Workflow & Product Decisions
+At the start of the project, I used Code0 to turn the marketplace idea into a practical development plan for the backend structure and core student flows (registration, creating listings, browsing and searching items, saving favorites, and managing posts).
+
+After the initial setup, I worked feature by feature: describing requirements, reviewing proposed approaches, making product decisions, and verifying changes. Key product decisions I set included accepting any properly formed email domain and keeping contact numbers optional and private.
+
+### Key Areas Where Code0 Assisted
+- **Backend & API Development:** Built authentication and listing functionality, request validation, search with category/price filters, sorting, pagination, and seller-only edit, delete, and sold actions.
+- **Browse Page Development:** Connected the React browse page to the live API response and implemented debounced search, URL-synced filters, pagination, and loading, empty, and error states.
+- **CORS Troubleshooting:** Investigated signup and login failures, traced the issue to a mismatch between the browser's local origin and the API's CORS allowlist, and updated the configuration to support both local addresses.
+- **Registration Improvements:** Added optional contact-number validation and refined email validation so complete domains (such as `.co`, `.edu`, and `.com`) are accepted while incomplete addresses are rejected.
+- **Messaging:** Implemented private buyer–seller conversations, an inbox and conversation UI, and participant access checks so only the buyer and seller can access their threads.
+- **Photo Uploads & UI Polish:** Added listing image uploads with previews, removal controls, file type and size limits, responsive UI refinements, and reduced-motion support.
+
+### Verification & Known Limitations
+- **Testing & Builds:** Used Code0 to add and run backend tests covering validation, CORS behavior, messaging access rules, and image uploads, and ran the client production build (`npm --prefix client run build`) to confirm the frontend compiles cleanly. Test results and build outputs were used to catch and fix issues during development.
+- **Role & Ownership:** Code0 supported code generation and troubleshooting, while I directed product decisions, reviewed changes, and ran verification steps.
+- **Known Limitations:** Some end-to-end browser flows still require manual testing, and uploaded images are currently stored locally in `server/uploads`, so production deployment would require durable object storage.
+
+## 9. Code0 Tasks
+
+### Task 1: Planning and application understanding
+- **Prompt:** Asked how to build a campus marketplace with MERN (accounts, listings, search and filters, saved items, seller-only edit/delete).
+- **How Code0 helped:** Proposed an MVP scope (no payments or chat), the React/Express/MongoDB structure with `User` and `Item` models, and a build order.
+- **What I verified independently:** <e.g. checked the plan against the assessment requirements and cut anything outside the 72-hour scope>
+- **Outcome:** A clear plan that I followed for the build.
+
+<details><summary>Screenshot</summary>
+
+![Planning prompt and answer](docs/screenshots/code0/prompt_1.png)
+</details>
+
+### Task 2: Database integration (indexes and seed data)
+- **Prompt:** Asked Code0 to connect the app to MongoDB Atlas through `MONGO_URI`, check or add indexes for text search and category/price filtering, and write a seed script with demo users and about 40 listings.
+- **How Code0 helped:** Produced a plan that I approved, then added an index-check script (`db:indexes`) that creates only missing indexes, and a seed script with 5 demo users and 40 listings that runs only with `--confirm`. It did not print or read my connection string.
+- **What I verified independently:** <e.g. ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client>
+- **Outcome:** Atlas holds 5 users and 40 listings, with text and filter indexes in place.
+
+<details><summary>Screenshot</summary>
+
+![Database prompt and plan](docs/screenshots/code0/prompt3.png)
+</details>
+
+### Task 3: Component development (browse page)
+- **Prompt:** Asked for a `/items` browse page with a listing card, a debounced search box, category, price and sort filters kept in the URL, pagination, and loading, empty and error states.
+- **How Code0 helped:** Built the card, filter bar and pagination components and explained how the search delay and URL filters work.
+- **What I verified independently:** <e.g. watched the Network tab to confirm one request per pause in typing, tested filters and page 2, checked phone width, edited a label myself>
+- **Outcome:** A working, shareable browse page connected to the real API.
+
+<details><summary>Screenshot</summary>
+
+![Browse page prompt](docs/screenshots/code0/prompt4.png)
+</details>
+
+### Task 4: <e.g. Client flows, item details, saved items, My Listings, create and edit>
+- **Prompt:** <short summary>
+- **How Code0 helped:** Planned and built item details, saving, My Listings, and the create and edit form, with seller-only controls shown only to the owner. The server still enforces ownership.
+- **What I verified independently:** <e.g. two accounts: confirmed the second user sees no edit buttons and gets 403 from the API>
+- **Outcome:** <result>
+
+<details><summary>Screenshot</summary>
+
+![Client flows plan](docs/screenshots/code0/task.png)
+</details>
+
+### Task 5 (optional): Debugging (CORS and signup/login failures)
+- **Problem:** Signup and login failed because the browser's local origin didn't match the API's CORS allowlist.
+- **How Code0 helped:** <what it found and changed>
+- **What I verified independently:** <how you reproduced it and confirmed the fix>
+- **Outcome:** <result>
