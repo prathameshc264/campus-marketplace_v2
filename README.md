@@ -200,7 +200,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 <details><summary>Screenshot</summary>
 
-![Planning prompt and answer](docs/screenshots/code0/prompt_1.png)
+![Planning prompt and answer](docs/code0/prompt_1.png)
 </details>
 
 ### Task 2: Database integration (indexes and seed data)
@@ -211,7 +211,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 <details><summary>Screenshot</summary>
 
-![Database prompt and plan](docs/screenshots/code0/prompt3.png)
+![Database prompt and plan](docs/code0/prompt3.png)
 </details>
 
 ### Task 3: Component development (browse page)
@@ -222,7 +222,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 <details><summary>Screenshot</summary>
 
-![Browse page prompt](docs/screenshots/code0/prompt4.png)
+![Browse page prompt](docs/code0/prompt4.png)
 </details>
 
 ### Task 4: <e.g. Client flows, item details, saved items, My Listings, create and edit>
@@ -233,7 +233,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 <details><summary>Screenshot</summary>
 
-![Client flows plan](docs/screenshots/code0/task.png)
+![Client flows plan](docs/code0/task.png)
 </details>
 
 ### Task 5 (optional): Debugging (CORS and signup/login failures)
