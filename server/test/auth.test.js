@@ -10,7 +10,7 @@ const { createAuthToken } = await import("../src/utils/token.js");
 const { requireAuthentication } = await import("../src/middleware/auth.middleware.js");
 const app = (await import("../src/app.js")).default;
 
-test("registration validation accepts ordinary email addresses", () => {
+test("registration validation accepts complete email addresses across domain suffixes", () => {
   assert.equal(
     validateRegistration({
       name: "Alex Student",
@@ -19,6 +19,43 @@ test("registration validation accepts ordinary email addresses", () => {
     }),
     null,
   );
+  assert.equal(
+    validateRegistration({
+      name: "Alex Student",
+      email: "alex@campus.example.co",
+      password: "a-secure-password",
+    }),
+    null,
+  );
+  assert.match(
+    validateRegistration({
+      name: "Alex Student",
+      email: "alex@example.",
+      password: "a-secure-password",
+    }),
+    /valid email/i,
+  );
+  assert.match(
+    validateRegistration({
+      name: "Alex Student",
+      email: "alex@example.c",
+      password: "a-secure-password",
+    }),
+    /valid email/i,
+  );
+});
+
+test("registration validation accepts optional international phone numbers", () => {
+  const validRegistration = {
+    name: "Alex Student",
+    email: "alex@example.com",
+    password: "a-secure-password",
+  };
+
+  assert.equal(validateRegistration(validRegistration), null);
+  assert.equal(validateRegistration({ ...validRegistration, contactNumber: "+1 (555) 123-4567" }), null);
+  assert.match(validateRegistration({ ...validRegistration, contactNumber: "12345" }), /Contact number/);
+  assert.match(validateRegistration({ ...validRegistration, contactNumber: "12345678abc" }), /Contact number/);
 });
 
 test("registration validation rejects invalid fields", () => {
@@ -66,6 +103,35 @@ test("authentication routes rate-limit repeated requests from the same IP", asyn
   await new Promise((resolve, reject) => {
     server.once("listening", resolve);
     server.once("error", reject);
+  });
+
+  test("local browser origins are allowed by CORS and unrelated origins are not", async () => {
+    const server = app.listen(0, "127.0.0.1");
+    await new Promise((resolve, reject) => {
+      server.once("listening", resolve);
+      server.once("error", reject);
+    });
+
+    try {
+      const address = server.address();
+      const localhostResponse = await fetch(`http://127.0.0.1:${address.port}/api/health`, {
+        headers: { Origin: "http://localhost:5173" },
+      });
+      const loopbackResponse = await fetch(`http://127.0.0.1:${address.port}/api/health`, {
+        headers: { Origin: "http://127.0.0.1:5173" },
+      });
+      const unrelatedResponse = await fetch(`http://127.0.0.1:${address.port}/api/health`, {
+        headers: { Origin: "https://not-campus.example" },
+      });
+
+      assert.equal(localhostResponse.headers.get("access-control-allow-origin"), "http://localhost:5173");
+      assert.equal(loopbackResponse.headers.get("access-control-allow-origin"), "http://127.0.0.1:5173");
+      assert.equal(unrelatedResponse.headers.get("access-control-allow-origin"), null);
+    } finally {
+      await new Promise((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
   });
 
   try {

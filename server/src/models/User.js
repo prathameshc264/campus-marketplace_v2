@@ -16,6 +16,11 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: 254,
     },
+    contactNumber: {
+      type: String,
+      trim: true,
+      maxlength: 20,
+    },
     passwordHash: {
       type: String,
       required: true,

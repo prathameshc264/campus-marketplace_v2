@@ -31,5 +31,10 @@ export const config = {
   port,
   mongoUri: process.env.MONGO_URI,
   clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  clientOrigins: new Set([
+    process.env.CLIENT_ORIGIN || "http://localhost:5173",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+  ]),
   jwtSecret: process.env.JWT_SECRET,
 };

@@ -1,8 +1,14 @@
 import mongoose from "mongoose";
+import { readFile, unlink } from "node:fs/promises";
 import Favorite from "../models/Favorite.js";
 import Item from "../models/Item.js";
 import ApiError from "../utils/ApiError.js";
-import { parseItemQuery, validateItemUpdate } from "../validators/item.validators.js";
+import { hasValidImageSignature } from "../middleware/listing-image-upload.js";
+import {
+  getItemSort,
+  parseItemQuery,
+  validateItemUpdate,
+} from "../validators/item.validators.js";
 
 function buildItemQuery(filters) {
   const query = filters.status ? { status: filters.status } : {};
@@ -45,7 +51,7 @@ export async function listItems(request, response) {
   const skip = (filters.page - 1) * filters.limit;
   const [items, totalItems] = await Promise.all([
     Item.find(query)
-      .sort({ createdAt: -1, _id: -1 })
+      .sort(getItemSort(filters.sort))
       .skip(skip)
       .limit(filters.limit)
       .populate("sellerId", "name"),
@@ -86,13 +92,33 @@ export async function createItem(request, response) {
   return response.status(201).json({ item });
 }
 
+export async function uploadListingImages(request, response) {
+  const files = request.files || [];
+  if (files.length === 0) {
+    throw new ApiError(400, "Choose at least one image to upload.");
+  }
+
+  const signatures = await Promise.all(files.map(async (file) => (
+    hasValidImageSignature(await readFile(file.path), file.mimetype)
+  )));
+
+  if (signatures.some((valid) => !valid)) {
+    await Promise.all(files.map((file) => unlink(file.path)));
+    throw new ApiError(400, "One or more files are not valid JPEG, PNG, or WebP images.");
+  }
+
+  return response.status(201).json({
+    images: files.map((file) => `/uploads/${file.filename}`),
+  });
+}
+
 export async function listMyItems(request, response) {
   const filters = parseItemQuery(request.query, { includeAllStatuses: true });
   const query = { ...buildItemQuery(filters), sellerId: request.user.id };
   const skip = (filters.page - 1) * filters.limit;
   const [items, totalItems] = await Promise.all([
     Item.find(query)
-      .sort({ createdAt: -1, _id: -1 })
+      .sort(getItemSort(filters.sort))
       .skip(skip)
       .limit(filters.limit)
       .populate("sellerId", "name"),

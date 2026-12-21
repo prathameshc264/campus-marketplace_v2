@@ -3,6 +3,11 @@ import { parsePaginationQuery } from "./pagination.validators.js";
 
 const allowedConditions = new Set(["new", "like-new", "good", "fair"]);
 const allowedListStatuses = new Set(["active", "sold"]);
+const itemSorts = {
+  newest: { createdAt: -1, _id: -1 },
+  price_asc: { price: 1, _id: 1 },
+  price_desc: { price: -1, _id: -1 },
+};
 const editableItemFields = new Set([
   "title",
   "description",
@@ -18,6 +23,10 @@ function isHttpsUrl(value) {
   } catch {
     return false;
   }
+}
+
+function isUploadedImagePath(value) {
+  return /^\/uploads\/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(jpg|png|webp)$/i.test(value);
 }
 
 function validateItemFields(body, { partial = false } = {}) {
@@ -75,9 +84,10 @@ function validateItemFields(body, { partial = false } = {}) {
     body.images !== undefined &&
     (!Array.isArray(body.images) ||
       body.images.length > 5 ||
-      body.images.some((image) => typeof image !== "string" || !isHttpsUrl(image)))
+    body.images.some((image) =>
+      typeof image !== "string" || (!isHttpsUrl(image) && !isUploadedImagePath(image))))
   ) {
-    return "Images must be an array of up to 5 HTTPS URLs.";
+    return "Images must be up to 5 HTTPS URLs or uploaded listing images.";
   }
 
   return null;
@@ -109,7 +119,7 @@ function parseNonNegativeNumber(value, name) {
 }
 
 export function parseItemQuery(query, { includeAllStatuses = false } = {}) {
-  for (const key of ["search", "category", "status", "minPrice", "maxPrice"]) {
+  for (const key of ["search", "category", "status", "minPrice", "maxPrice", "sort"]) {
     if (query[key] !== undefined && typeof query[key] !== "string") {
       throw new ApiError(400, `${key} must be a single string value.`);
     }
@@ -118,6 +128,7 @@ export function parseItemQuery(query, { includeAllStatuses = false } = {}) {
   const search = query.search?.trim();
   const category = query.category?.trim().toLowerCase();
   const status = query.status || (includeAllStatuses ? undefined : "active");
+  const sort = query.sort || "newest";
   const minPrice = parseNonNegativeNumber(query.minPrice, "minPrice");
   const maxPrice = parseNonNegativeNumber(query.maxPrice, "maxPrice");
 
@@ -133,6 +144,10 @@ export function parseItemQuery(query, { includeAllStatuses = false } = {}) {
     throw new ApiError(400, "Status must be active or sold.");
   }
 
+  if (!Object.hasOwn(itemSorts, sort)) {
+    throw new ApiError(400, "sort must be newest, price_asc, or price_desc.");
+  }
+
   if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
     throw new ApiError(400, "minPrice cannot be greater than maxPrice.");
   }
@@ -141,8 +156,13 @@ export function parseItemQuery(query, { includeAllStatuses = false } = {}) {
     search,
     category,
     status,
+    sort,
     minPrice,
     maxPrice,
     ...parsePaginationQuery(query),
   };
+}
+
+export function getItemSort(sort) {
+  return itemSorts[sort];
 }

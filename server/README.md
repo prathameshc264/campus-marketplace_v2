@@ -21,6 +21,7 @@ Registration and login share a limit of 10 requests per IP in a 15-minute window
 | GET | `/api/auth/me` | Signed in | Return the current account |
 | GET | `/api/items` | Public | Browse active items with filters and pagination |
 | GET | `/api/items/:id` | Public | Read an item |
+| POST | `/api/items/images` | Signed in | Upload up to five listing images |
 | POST | `/api/items` | Signed in | Create an item listing |
 | GET | `/api/items/mine` | Signed in | List the current seller's items |
 | PATCH | `/api/items/:id` | Owner only | Edit an item's listing fields |
@@ -29,8 +30,12 @@ Registration and login share a limit of 10 requests per IP in a 15-minute window
 | GET | `/api/users/me/saved` | Signed in | List saved items |
 | PUT | `/api/users/me/saved/:itemId` | Signed in | Save an active item |
 | DELETE | `/api/users/me/saved/:itemId` | Signed in | Unsave an item |
+| GET | `/api/messages/conversations` | Signed in | List the current user's conversations |
+| POST | `/api/messages/items/:itemId` | Signed in | Start or retrieve a conversation about an active listing |
+| GET | `/api/messages/conversations/:conversationId/messages` | Participants only | Read a conversation |
+| POST | `/api/messages/conversations/:conversationId/messages` | Participants only | Send a message |
 
-Use the `Authorization: Bearer <token>` header for signed-in routes. Item browsing accepts `search`, `category`, `minPrice`, `maxPrice`, `status`, `page`, and `limit`; the default status is `active`. The maximum page size is 50. Item conditions are `new`, `like-new`, `good`, or `fair`. Image upload is not included; listings may provide up to five HTTPS image URLs.
+Use the `Authorization: Bearer <token>` header for signed-in routes. Item browsing accepts `search`, `category`, `minPrice`, `maxPrice`, `status`, `page`, and `limit`; the default status is `active`. The maximum page size is 50. Item conditions are `new`, `like-new`, `good`, or `fair`. Listings may use up to five HTTPS image URLs or uploaded JPEG/PNG/WebP files up to 5 MB each. Uploaded files are stored under `server/uploads` on the local filesystem and served at `/uploads`; the directory is excluded from Git. This is suitable only for local/single-server MVP use: production should use durable object storage, since local files may be lost on redeploy and are not shared across instances. Messages are plain text and limited to 2000 characters.
 
 Registration returns a generic success message without a session token; call the login route afterward. This keeps the response the same whether an email was newly registered or already existed.
 

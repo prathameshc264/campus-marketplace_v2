@@ -8,19 +8,22 @@ function userResponse(user) {
     id: user.id,
     name: user.name,
     email: user.email,
+    ...(user.contactNumber ? { contactNumber: user.contactNumber } : {}),
   };
 }
 
 export async function register(request, response) {
-  const { name, email, password } = request.body;
+  const { name, email, password, contactNumber } = request.body;
   const normalizedEmail = email.trim().toLowerCase();
   const passwordHash = await hashPassword(password);
+  const normalizedContactNumber = contactNumber?.trim().replace(/[\s().-]/g, "");
 
   try {
     await User.create({
       name: name.trim(),
       email: normalizedEmail,
       passwordHash,
+      ...(normalizedContactNumber ? { contactNumber: normalizedContactNumber } : {}),
     });
   } catch (error) {
     if (error.code !== 11000) {
