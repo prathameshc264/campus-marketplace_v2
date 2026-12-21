@@ -211,7 +211,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 <details open><summary>Screenshot</summary>
 
-![Database prompt and plan](docs/code0/prompt3.png)
+![Database prompt and plan](docs/code0/prompt4.png)
 </details>
 
 ### Task 3: Component development (browse page)
