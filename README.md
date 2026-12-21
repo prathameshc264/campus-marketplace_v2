@@ -35,3 +35,28 @@ Students usually sell things through WhatsApp groups, where posts get buried wit
 | Authentication | JWT bearer tokens |
 | Image uploads | Multer |
 | AI development tool | Code0 (VS Code extension) |
+
+## 4. Application Architecture
+
+The React client communicates with the Express REST API. The API validates requests, checks authentication and listing ownership, and reads or writes marketplace data through Mongoose. MongoDB stores user accounts, listings, saved items, conversations, and messages.
+
+```
+React client  --Axios-->  Express REST API (Node.js)  -->  MongoDB Atlas
+```
+
+```text
+client/                 React single-page application
+  src/pages/            Browse, listing, account, and messaging screens
+  src/components/       Shared layout, listing cards, and forms
+  src/context/          Authentication state
+  src/lib/              API client and validation helpers
+
+server/                 Express API
+  src/routes/           API route definitions
+  src/controllers/      Request handling and business logic
+  src/models/           Mongoose models
+  src/middleware/       Authentication and image-upload middleware
+  src/validators/       Request validation
+```
+
+Uploaded images are stored in `server/uploads` on the local filesystem. This is suitable for local development and a single-server demo; use durable object storage before production because local files may be lost during redeploys.
