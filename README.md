@@ -204,8 +204,8 @@ After the initial setup, I worked feature by feature: describing requirements, r
 </details>
 
 ### Task 2: Database integration (indexes and seed data)
-- **Prompt:** Asked Code0 to connect the app to MongoDB Atlas through `MONGO_URI`, check or add indexes for text search and category/price filtering, and write a seed script with demo users and about 40 listings.
-- **How Code0 helped:** Produced a plan that I approved, then added an index-check script (`db:indexes`) that creates only missing indexes, and a seed script with 5 demo users and 40 listings that runs only with `--confirm`. It did not print or read my connection string.
+- **Prompt:** ok now lets make database part. make sure the app connects to my MongoDB Atlas using the MONGO_URI in my .env. then check if the listings have indexes for searching by text and for filtering by category and price, and add them if they're missing. also write a seed script that puts a few demo users and around 40 realistic campus listings in the database of books, cycles, laptops, electronics, calculators. tell me how to run it, and explain in simple words why each index helps.
+
 - **What I verified independently:** <e.g. ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client>
 - **Outcome:** Atlas holds 5 users and 40 listings, with text and filter indexes in place.
 
@@ -234,8 +234,4 @@ After the initial setup, I worked feature by feature: describing requirements, r
 ![Client flows plan](docs/code0/task.png)
 </details>
 
-### Task 5 (optional): Debugging (CORS and signup/login failures)
-- **Problem:** Signup and login failed because the browser's local origin didn't match the API's CORS allowlist.
-- **How Code0 helped:** <what it found and changed>
-- **What I verified independently:** <how you reproduced it and confirmed the fix>
-- **Outcome:** <result>
+
