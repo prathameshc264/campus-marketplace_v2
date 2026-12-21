@@ -72,3 +72,81 @@ The React client communicates with the Express REST API. The API validates reque
 ### Image storage
 
 Uploaded images are stored in `server/uploads` on the local filesystem. This is suitable for local development and a single-server demo; use durable object storage before production because local files may be lost during redeploys.
+
+## 5. Setup and Installation
+
+### Requirements
+
+| Requirement | Details |
+|---|---|
+| Node.js | 20.19 or newer |
+| Database | MongoDB running locally, or a MongoDB Atlas database |
+| Git | To clone the repository |
+
+### Clone and install
+
+Run these commands from the repository root:
+
+```powershell
+git clone https://github.com/prathameshc264/campus-marketplace_v2.git
+cd campus-marketplace_v2
+npm --prefix server install
+npm --prefix client install
+```
+
+### Configure the server
+
+Copy the example environment file:
+
+```powershell
+Copy-Item server/.env.example server/.env
+```
+
+On macOS or Linux: `cp server/.env.example server/.env`
+
+Edit `server/.env` and fill in your own values:
+
+| Variable | Description |
+|---|---|
+| `MONGO_URI` | Connection string for your development database |
+| `JWT_SECRET` | A private secret of at least 32 characters |
+| <other variables in `server/.env.example`, e.g. `PORT`, `CLIENT_URL`> | <what each does> |
+
+Keep `.env` files private and never commit them.
+
+### Configure the client (optional)
+
+The client defaults to `http://localhost:5000/api`. To use another API address, copy `client/.env.example` to `client/.env` and update `VITE_API_URL`.
+
+## 6. Running the Application
+
+Start the backend in one terminal:
+
+```powershell
+npm --prefix server run dev
+```
+
+Start the frontend in another terminal:
+
+```powershell
+npm --prefix client run dev
+```
+
+Open http://localhost:5173 in your browser. Keep both terminals running while using the app.
+
+### Optional: demo data
+
+Populate a development database with demo listings:
+
+```powershell
+npm --prefix server run db:seed -- --confirm
+```
+
+Check that `MONGO_URI` points to a development database before seeding. Demo login: <email and password from `server/README.md`; these are public sample credentials>.
+
+### Tests and production build
+
+```powershell
+npm --prefix server test
+npm --prefix client run build
+```
