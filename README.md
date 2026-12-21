@@ -167,3 +167,12 @@ npm --prefix client run build
 | Messaging |
 |---|
 | ![Buyer-seller conversation](docs/screenshots/Message.png) |
+## 8. AI Development Experience (Code0)
+
+I used Code0 as an AI coding assistant for planning, implementation, testing, troubleshooting and documentation of Campus Marketplace. I asked for the backend plan first, and Code0 went on to build the first version of the API in one large step. After that I worked feature by feature: I described what I wanted, read the changes in Source Control, ran the app myself, and decided what to keep or fix.
+
+Code0 wrote most of the first drafts of the code. My part was deciding the scope and behaviour (for example, accepting any properly formed email domain, and keeping the contact number optional and private), checking results, and directing fixes. [One thing I checked or changed myself: <your real example>.]
+
+I verified the work by <what you really did: running the automated tests, testing the endpoints in Thunder Client, checking the data and indexes in MongoDB Atlas, and walking through the app in the browser as two different users>. The specific tasks are listed in Section 9.
+
+Known gaps: <only what's true, e.g. some end-to-end browser flows are only manually tested, and uploaded images are stored on local server storage, so deployment would need durable object storage>.
