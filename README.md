@@ -209,12 +209,13 @@ After the initial setup, I worked feature by feature: describing requirements, r
 - **What I verified independently:** <e.g. ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client>
 - **Outcome:** Atlas holds 5 users and 40 listings, with text and filter indexes in place.
 
+### Task 3: UI enhancing
 <details open><summary>Screenshot</summary>
 
 ![Database prompt and plan](docs/code0/prompt4.png)
 </details>
 
-### Task 3: Component development (browse page)
+### Task 4: Component development (browse page)
 - **Prompt:** Asked for a `/items` browse page with a listing card, a debounced search box, category, price and sort filters kept in the URL, pagination, and loading, empty and error states.
 - **How Code0 helped:** Built the card, filter bar and pagination components and explained how the search delay and URL filters work.
 - **What I verified independently:** <e.g. watched the Network tab to confirm one request per pause in typing, tested filters and page 2, checked phone width, edited a label myself>
@@ -233,5 +234,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 
 ![Client flows plan](docs/code0/task.png)
 </details>
+
+### Git Tree And graph
 
 
