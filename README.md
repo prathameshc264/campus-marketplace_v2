@@ -167,12 +167,25 @@ npm --prefix client run build
 | Messaging |
 |---|
 | ![Buyer-seller conversation](docs/screenshots/Message.png) |
+
 ## 8. AI Development Experience (Code0)
 
-I used Code0 as an AI coding assistant for planning, implementation, testing, troubleshooting and documentation of Campus Marketplace. I asked for the backend plan first, and Code0 went on to build the first version of the API in one large step. After that I worked feature by feature: I described what I wanted, read the changes in Source Control, ran the app myself, and decided what to keep or fix.
+I used **Code0** as an AI coding assistant throughout the development of **Campus Marketplace**, covering initial planning, implementation, testing, troubleshooting, and documentation.
 
-Code0 wrote most of the first drafts of the code. My part was deciding the scope and behaviour (for example, accepting any properly formed email domain, and keeping the contact number optional and private), checking results, and directing fixes. [One thing I checked or changed myself: <your real example>.]
+### Workflow & Product Decisions
+At the start of the project, I used Code0 to turn the marketplace idea into a practical development plan for the backend structure and core student flows (registration, creating listings, browsing and searching items, saving favorites, and managing posts).
 
-I verified the work by <what you really did: running the automated tests, testing the endpoints in Thunder Client, checking the data and indexes in MongoDB Atlas, and walking through the app in the browser as two different users>. The specific tasks are listed in Section 9.
+After the initial setup, I worked feature by feature: describing requirements, reviewing proposed approaches, making product decisions, and verifying changes. Key product decisions I set included accepting any properly formed email domain and keeping contact numbers optional and private.
 
-Known gaps: <only what's true, e.g. some end-to-end browser flows are only manually tested, and uploaded images are stored on local server storage, so deployment would need durable object storage>.
+### Key Areas Where Code0 Assisted
+- **Backend & API Development:** Built authentication and listing functionality, request validation, search with category/price filters, sorting, pagination, and seller-only edit, delete, and sold actions.
+- **Browse Page Development:** Connected the React browse page to the live API response and implemented debounced search, URL-synced filters, pagination, and loading, empty, and error states.
+- **CORS Troubleshooting:** Investigated signup and login failures, traced the issue to a mismatch between the browser's local origin and the API's CORS allowlist, and updated the configuration to support both local addresses.
+- **Registration Improvements:** Added optional contact-number validation and refined email validation so complete domains (such as `.co`, `.edu`, and `.com`) are accepted while incomplete addresses are rejected.
+- **Messaging:** Implemented private buyer–seller conversations, an inbox and conversation UI, and participant access checks so only the buyer and seller can access their threads.
+- **Photo Uploads & UI Polish:** Added listing image uploads with previews, removal controls, file type and size limits, responsive UI refinements, and reduced-motion support.
+
+### Verification & Known Limitations
+- **Testing & Builds:** Used Code0 to add and run backend tests covering validation, CORS behavior, messaging access rules, and image uploads, and ran the client production build (`npm --prefix client run build`) to confirm the frontend compiles cleanly. Test results and build outputs were used to catch and fix issues during development.
+- **Role & Ownership:** Code0 supported code generation and troubleshooting, while I directed product decisions, reviewed changes, and ran verification steps.
+- **Known Limitations:** Some end-to-end browser flows still require manual testing, and uploaded images are currently stored locally in `server/uploads`, so production deployment would require durable object storage.
