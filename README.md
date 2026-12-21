@@ -150,3 +150,20 @@ Check that `MONGO_URI` points to a development database before seeding. Demo log
 npm --prefix server test
 npm --prefix client run build
 ```
+## 7. Screenshots and Demo
+
+| Home | Home (features) |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Home page, second section](docs/screenshots/home2.png) |
+
+| Login / Sign up | Browse products |
+|---|---|
+| ![Login and sign up](docs/screenshots/LoginSignUp.png) | ![Products with filters](docs/screenshots/Products.png) |
+
+| Create listing | Product details |
+|---|---|
+| ![Create listing](docs/screenshots/Listing.png) | ![Product details](docs/screenshots/Product_view.png) |
+
+| Messaging |
+|---|
+| ![Buyer-seller conversation](docs/screenshots/Message.png) |
