@@ -195,8 +195,8 @@ After the initial setup, I worked feature by feature: describing requirements, r
 ### Task 1: Planning and application understanding
 - **Prompt:** Asked how to build a campus marketplace with MERN (accounts, listings, search and filters, saved items, seller-only edit/delete).
 - **How Code0 helped:** Proposed an MVP scope (no payments or chat), the React/Express/MongoDB structure with `User` and `Item` models, and a build order.
-- **What I verified independently:** <e.g. checked the plan against the assessment requirements and cut anything outside the 72-hour scope>
-- **Outcome:** A clear plan that I followed for the build.
+- **What I verified independently:** Checked the plan against the assessment requirements and cut anything outside the 72-hour scope
+- **Outcome:** A clear plan that I followed for this project.
 
 <details open><summary>Screenshot</summary>
 
@@ -206,8 +206,14 @@ After the initial setup, I worked feature by feature: describing requirements, r
 ### Task 2: Database integration (indexes and seed data)
 - **Prompt:** ok now lets make database part. make sure the app connects to my MongoDB Atlas using the MONGO_URI in my .env. then check if the listings have indexes for searching by text and for filtering by category and price, and add them if they're missing. also write a seed script that puts a few demo users and around 40 realistic campus listings in the database of books, cycles, laptops, electronics, calculators. tell me how to run it, and explain in simple words why each index helps.
 
-- **What I verified independently:** <e.g. ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client>
-- **Outcome:** Atlas holds 5 users and 40 listings, with text and filter indexes in place.
+- **Outcome:** Approach
+First update server/src/config/env.js and server/.env.example to use MONGO_URI, documenting that the actual Atlas URI belongs only in the ignored server/.env; never print or read that secret while working. Review and adjust server/src/models/Item.js indexes so text search and the status/category/price browse patterns have suitable keys. Add a non-destructive server/scripts/ensure-indexes.js and db:indexes package script that compare live index key patterns, create only missing indexes, and report names/key summaries without credentials. Document the Atlas setup and index behavior in server/README.md.
+
+Then add deterministic fixture data and an opt-in server/scripts/seed.js that upserts five fictional demo accounts and 40 listings (eight each for books, cycles, laptops, electronics, and calculators). Use stable IDs so reruns update the same demo records, store demo passwords as hashes, require an explicit --confirm flag before writing, and never print the connection URI. Add tests for fixture counts/categories and document the demo credentials, seed command, and warning to remove or change demo accounts before exposing the database.
+
+
+- **What I verified independently:**  ran `npm run db:indexes`, ran the seed, confirmed the users, listings and indexes in Atlas, tested search and filters in Thunder Client
+
 
 ### Task 3: UI enhancing
 <details open><summary>Screenshot</summary>
@@ -218,7 +224,7 @@ After the initial setup, I worked feature by feature: describing requirements, r
 ### Task 4: Component development (browse page)
 - **Prompt:** Asked for a `/items` browse page with a listing card, a debounced search box, category, price and sort filters kept in the URL, pagination, and loading, empty and error states.
 - **How Code0 helped:** Built the card, filter bar and pagination components and explained how the search delay and URL filters work.
-- **What I verified independently:** <e.g. watched the Network tab to confirm one request per pause in typing, tested filters and page 2, checked phone width, edited a label myself>
+- **What I verified independently:** watched the Network tab to confirm one request per pause in typing, tested filters and page 2, checked phone width, edited a label myself
 - **Outcome:** A working, shareable browse page connected to the real API.
 
 <details open><summary>Screenshot</summary>
